@@ -26,6 +26,24 @@ namespace SakuraMail
             }
             AssetDatabase.SaveAssets();
         }
+        static void Compress(TextureImporter ti)
+        {
+            // Сохраняем размер текстуры воды и применяем BC7 для Windows.
+            var settings = ti.GetPlatformTextureSettings("Standalone");
+            settings.overridden = true;
+            settings.maxTextureSize = 4096;
+            settings.format = TextureImporterFormat.BC7;
+            settings.compressionQuality = 90;
+            ti.SetPlatformTextureSettings(settings);
+        }
+        public static void Background()
+        {
+            var ti = (TextureImporter)AssetImporter.GetAtPath("Assets/Art/Garden.png");
+            Compress(ti);
+            ti.SaveAndReimport();
+            Debug.Log("MAIL BC7 "+AssetDatabase.LoadAssetAtPath<Texture2D>(ti.assetPath).format);
+        }
+
         public static void Generate()
         {
             var ti=(TextureImporter)AssetImporter.GetAtPath("Assets/Art/Garden.png");
@@ -33,7 +51,7 @@ namespace SakuraMail
             ti.mipmapEnabled=false;
             ti.maxTextureSize=4096;
             ti.wrapMode=TextureWrapMode.Clamp;
-            ti.textureCompression=TextureImporterCompression.Uncompressed;
+            Compress(ti);
             ti.SaveAndReimport();
             var tex=AssetDatabase.LoadAssetAtPath<Texture2D>(ti.assetPath);
             Debug.Log("MAIL TEXTURE "+tex.width+" "+tex.format);
