@@ -110,6 +110,7 @@ namespace SakuraMail
             Box(gate,Plum,V.up*3.548f,new V(5.19f,.234f,.799f));
             Box(gate,Gold,new V(0,3.038f,-.184f),new V(.52f,.695f,.118f));
             FlowerOnGate(gate);
+            Scenery.Bake(root,lake);
         }
         static void FlowerOnGate(Transform gate)
         {
