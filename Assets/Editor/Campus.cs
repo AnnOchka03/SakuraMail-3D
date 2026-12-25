@@ -13,6 +13,19 @@ namespace SakuraMail
     {
         const string Boot = "Assets/Scenes/Boot.unity";
         internal const string Stage = "Assets/Scenes/Garden.unity";
+        public static void EnableInstances()
+        {
+            var ids = AssetDatabase.FindAssets("t:Material",
+                new[] { "Assets/Models" });
+            foreach (var id in ids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(id);
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                mat.enableInstancing = true;
+                EditorUtility.SetDirty(mat);
+            }
+            AssetDatabase.SaveAssets();
+        }
         public static void Generate()
         {
             var ti=(TextureImporter)AssetImporter.GetAtPath("Assets/Art/Garden.png");
@@ -58,6 +71,7 @@ namespace SakuraMail
                 item.GetComponent<MeshRenderer>().shadowCastingMode=ShadowCastingMode.Off;
             }
             game.wind.Move(0);
+            EnableInstances();
             EditorSceneManager.SaveScene(scene,Stage);
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Boot,true),new EditorBuildSettingsScene(Stage,true)};
             PlayerSettings.companyName="Pavlova";PlayerSettings.productName="Sakura Garden 3D";
