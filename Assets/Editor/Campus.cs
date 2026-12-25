@@ -116,12 +116,16 @@ namespace SakuraMail
         public static void Windows()
         {
             Directory.CreateDirectory("Build");
+            // Обе сборки выпускаются без подключения отладчика.
             EditorUserBuildSettings.development=false;
+            PlayerSettings.SetManagedStrippingLevel(
+                UnityEditor.Build.NamedBuildTarget.Standalone,
+                ManagedStrippingLevel.Medium);
             var info=BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes=new[]{Boot,Stage},target=BuildTarget.StandaloneWindows64,
                 locationPathName="Build/SakuraMail.exe",
-                options=BuildOptions.None
+                options=BuildOptions.CompressWithLz4HC
             });
             Debug.Log("BUILD "+info.summary.result+" | errors "+info.summary.totalErrors+" | warnings "+info.summary.totalWarnings);
             if(info.summary.result!=BuildResult.Succeeded)throw new IOException("Standalone failed");
